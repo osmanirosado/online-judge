@@ -18,28 +18,30 @@ class Command(BaseCommand):
         is_one_organization = options['is_one_organization']
         users_file = options['users']
 
-        with open(users_file) as usernames:
+        def generate_usernames():
+            with open(users_file) as file:
+                for username in file:
+                    yield username.strip()
+
+        def generate_organizations():
             if is_one_organization:
                 organization_short_name = options['organizations']
-
-                def generate_org_short_name():
-                    while True:
-                        yield organization_short_name
-
-                organizations = generate_org_short_name()
-                self.join_organization(usernames, organizations)
+                while True:
+                    yield organization_short_name
             else:
                 organizations_file = options['organizations']
-                with open(organizations_file) as organizations:
-                    self.join_organization(usernames, organizations)
+                with open(organizations_file) as file:
+                    for organization in file:
+                        yield organization.strip()
+
+        usernames = generate_usernames()
+        organizations = generate_organizations()
+        self.join_organization(usernames, organizations)
 
     def join_organization(self, usernames, organizations):
         count = 0
 
-        for username, organization in zip(usernames, organizations):
-            username = username.strip()
-            short_name = organization.strip()
-
+        for username, short_name in zip(usernames, organizations):
             try:
                 organization = Organization.objects.get(short_name=short_name)
                 profile = Profile.objects.get(user__username=username)
