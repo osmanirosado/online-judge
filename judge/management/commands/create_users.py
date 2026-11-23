@@ -12,7 +12,7 @@ class Command(BaseCommand):
         parser.add_argument('users', type=str, help='file with usernames (one per line)')
 
     def handle(self, *args, **options):
-        lang_key = 'CPP20'
+        lang_key = 'CPP23'
         language = self.get_language(key=lang_key)
         if language is None:
             self.stdout.write(self.style.ERROR(f'Language {lang_key} does not exist.'))
