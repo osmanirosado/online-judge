@@ -17,6 +17,8 @@ class Command(BaseCommand):
         if language is None:
             self.stdout.write(self.style.ERROR(f'Language {lang_key} does not exist.'))
             return
+        else:
+            print(self.style.NOTICE(f'Default language: {language.name} ({language.key})'))
 
         usernames_file = options['users']
 
