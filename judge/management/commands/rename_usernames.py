@@ -26,4 +26,4 @@ class Command(BaseCommand):
                 except User.DoesNotExist:
                     self.stdout.write(self.style.ERROR(f'User {old_username} does not exist'))
 
-        self.stdout.write(self.style.SUCCESS(f'Successfully changed passwords of {count} users.'))
+        self.stdout.write(self.style.SUCCESS(f'Successfully updated {count} users.'))
